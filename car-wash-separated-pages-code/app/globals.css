@@ -1,0 +1,283 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.page.light {
+  background: #f4f6f8;
+  color: #111827;
+}
+
+.page.dark {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.light {
+  --card-bg: #ffffff;
+  --border: #e5e7eb;
+  --muted: #667085;
+  --input-bg: #ffffff;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.dark {
+  --card-bg: #111827;
+  --border: #334155;
+  --muted: #cbd5e1;
+  --input-bg: #1f2937;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+h1, h2 {
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card,
+.statCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: inherit;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.priceBox,
+.success {
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.priceBox {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn,
+.adminLink {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primaryBtn {
+  background: #111827;
+  color: white;
+}
+
+.dark .primaryBtn {
+  background: #2563eb;
+}
+
+.secondaryBtn,
+.adminLink {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: inherit;
+}
+
+.dangerBtn {
+  background: #b91c1c;
+  color: white;
+  margin-top: 16px;
+}
+
+.services {
+  display: grid;
+  gap: 12px;
+}
+
+.serviceItem {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.statCard p {
+  margin-bottom: 8px;
+}
+
+.statCard strong {
+  font-size: 30px;
+}
+
+.orders {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.badge {
+  background: rgba(59, 130, 246, 0.15);
+  color: #2563eb;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.adminControls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+@media (max-width: 850px) {
+  .page {
+    padding: 16px;
+  }
+
+  .header,
+  .brand {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gridTwo,
+  .stats,
+  .details,
+  .adminControls {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .primaryBtn,
+  .secondaryBtn,
+  .dangerBtn,
+  .adminLink {
+    width: 100%;
+  }
+}
